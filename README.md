@@ -5,7 +5,7 @@
 
 A Python mode solver for dielectric slab waveguides, extended to 2D waveguides with the effective-index method. It finds the guided **TE and TM modes**, their **effective and group indices**, and explains the physics through two interactive explorers. Every part is validated against an exact solution or an independent method.
 
-It is used by the sibling project [qpsk-sim](https://github.com/KarimFakhfakh/QPSK-Simulation), which applies the waveguide's dispersion to a 56 GBaud QPSK signal.
+It is used by the sibling project [QPSK-Simulation](https://github.com/KarimFakhfakh/QPSK-Simulation), which applies the waveguide's dispersion to a 56 GBaud QPSK signal.
 
 ---
 
