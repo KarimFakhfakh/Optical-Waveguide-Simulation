@@ -155,10 +155,13 @@ $env:MPLBACKEND="Agg"
 Run the checks (from `Scripts\`):
 
 ```powershell
-..\venv\Scripts\python.exe validate.py te0
-..\venv\Scripts\python.exe validate.py modes
-..\venv\Scripts\python.exe validate.py group
-..\venv\Scripts\python.exe validate.py eim
+python3 Scripts/validate.py te0
+python3 Scripts/validate.py modes
+python3 Scripts/validate.py group
+python3 Scripts/validate.py eim
+
+python3 Scripts/interactive.py
+python3 Scripts/interactive_eim.py
 ```
 
 Explore interactively (clear the setting from step 3 first so that windows can open):
