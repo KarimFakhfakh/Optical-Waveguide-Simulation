@@ -81,6 +81,7 @@ Scripts
 | validate.py          validation:  te0 | modes | group | eim | all
 | interactive.py       1D explorer with sliders and explanations
 | interactive_eim.py   2D explorer
+requirements.txt       
 README.md              
 LICENSE                MIT
 ```
