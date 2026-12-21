@@ -7,6 +7,7 @@ validate.py -- checks every part of the simulator against exact or independent r
     python3 validate.py group    group index: finite difference vs energy formula vs analytic
     python3 validate.py eim      2D effective index method vs a 2D scalar solver
 """
+import os
 import sys
 import numpy as np
 import matplotlib.pyplot as plt
@@ -223,4 +224,10 @@ if __name__ == "__main__":
     for name, fn in steps.items():
         if which in ("all", name):
             fn()
+    out = os.path.join(os.path.dirname(os.path.abspath(__file__)), "figures")
+    os.makedirs(out, exist_ok=True)
+    for i, num in enumerate(plt.get_fignums(), 1):
+        path = os.path.join(out, f"{which}_figure{i}.png")
+        plt.figure(num).savefig(path, dpi=150, bbox_inches="tight")
+        print("saved", path)
     plt.show()
