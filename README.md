@@ -135,25 +135,25 @@ python3 interactive_eim.py
 - No propagation loss, bend loss or radiation modes; no vector or hybrid modes.
 - The simulation box must be several decay lengths (a / wv) wide. Modes close to cutoff decay slowly, and their n_eff is wrong if the box is too small; the validation skips those points and reports how many.
 - EIM is approximate at high index contrast (see the table above). For 500 x 220 nm silicon it gives n_eff = 2.49 and n_g = 3.90 (constant indices), against full-vectorial values of about 2.447 and 4.19 [add citation].
-- Dispersion is a second derivative of n_eff, so it is much more sensitive to approximation error than n_eff itself.
+- Dispersion is a second derivative of n_eff, so it is much more sensitive to approximation error than n_eff itself0
 
 ---
 
 ## Roadmap
 
-- b-V diagram and an asymmetric slab solver.
-- Directional coupler: supermodes, coupling length, and a tolerance study; then two-photon interference (Hong-Ou-Mandel visibility) versus fabrication error.
-- Ring resonator using the group index (free spectral range).
-- A propagation-loss model: substrate leakage and sidewall roughness.
-- Independent MATLAB/Octave implementation of the mode solver as a cross-check.
-- Compare against a full-vectorial open-source mode solver.
+- Directional coupler: supermodes, coupling length, and a tolerance study; then two-photon interference versus fabrication error
+- Ring resonator using the group index
+- A propagation-loss model: substrate leakage and sidewall roughness
+- Independent MATLAB/Octave implementation of the mode solver as a cross-check
+- Compare against a full-vectorial open-source mode solver
 
 ---
 
 ## Author and development notes
 
-Written by Karim Fakhfakh ([@KarimFakhfakh](https://github.com/KarimFakhfakh)) as a learning and portfolio project. The code was developed with AI assistance (Claude, from Anthropic) for design discussion, code review and numerical cross-checks; all results above were reproduced by running the scripts in this repository.
+Written by Karim Fakhfakh ([@KarimFakhfakh](https://github.com/KarimFakhfakh)) as a learning and portfolio project. The code was developed with AI assistance for design discussion, code review and numerical cross-checks
+All results above were reproduced by running the scripts in this repository
 
 ## License
 
-MIT. See [`LICENSE`](LICENSE).
+MIT. See [`LICENSE`](LICENSE)
