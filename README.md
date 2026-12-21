@@ -76,17 +76,17 @@ The method is accurate for large, strongly guiding cores and degrades for small,
 
 ```
 Scripts
-| figures
-|| eim_figure1.png
-|| eim_figure2.png
-|| te0_figure1.png	
-|| te0_figure2.png
+  | figures
+     | eim_figure1.png
+     | eim_figure2.png
+     | te0_figure1.png	
+     | te0_figure2.png
 
-| solver.py            1D slab modes (TE/TM), analytic solutions, group index
-| eim.py               2D effective-index method and 2D scalar reference solver
-| validate.py          validation:  te0 | modes | group | eim | all
-| interactive.py       1D explorer with sliders and explanations
-| interactive_eim.py   2D explorer
+  | solver.py            1D slab modes (TE/TM), analytic solutions, group index
+  | eim.py               2D effective-index method and 2D scalar reference solver
+  | validate.py          validation:  te0 | modes | group | eim | all
+  | interactive.py       1D explorer with sliders and explanations
+  | interactive_eim.py   2D explorer
 
 requirements.txt       
 README.md              
