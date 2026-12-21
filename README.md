@@ -15,6 +15,7 @@ It is used by the sibling project [QPSK-Simulation](https://github.com/KarimFakh
 - [Validation results](#validation-results)
 - [Repository layout](#repository-layout)
 - [Installation and usage](#installation-and-usage)
+- [Troubleshooting](#troubleshooting)
 - [Method in brief](#method-in-brief)
 - [Limitations](#limitations)
 - [Roadmap](#roadmap)
@@ -75,20 +76,15 @@ The method is accurate for large, strongly guiding cores and degrades for small,
 ## Repository layout
 
 ```
-Scripts
-| solver.py              1D slab modes (TE/TM), analytic solutions, group index
-| eim.py                 2D effective-index method and 2D scalar reference solver
-| validate.py            validation:  te0 | modes | group | eim | all
-| interactive.py         1D explorer with sliders and explanations
-| interactive_eim.py     2D explorer
-| figures
-     | eim_figure1.png
-     | eim_figure2.png
-     | te0_figure1.png	
-     | te0_figure2.png
-
-requirements.txt       
-README.md              
+Scripts/
+    solver.py            1D slab modes (TE/TM), analytic solutions, group index
+    eim.py               2D effective-index method and 2D scalar reference solver
+    validate.py          validation:  te0 | modes | group | eim | all
+    interactive.py       1D explorer with sliders and explanations
+    interactive_eim.py   2D explorer
+    figures/             saved plots (created by validate.py)
+requirements.txt         numpy, scipy, matplotlib
+README.md
 LICENSE                  MIT
 ```
 
@@ -96,31 +92,115 @@ LICENSE                  MIT
 
 ## Installation and usage
 
-Requires Python 3.10 or later with NumPy, SciPy and Matplotlib.
+**Requirements:** Python 3.10 or later and `git`. The packages (NumPy, SciPy, Matplotlib; see `requirements.txt`) are installed into a virtual environment inside the project folder, so nothing depends on what is already on your machine and nothing outside the folder is changed.
+
+Pick the section for your terminal. Run every command from the **main folder** (the one containing `requirements.txt`) unless a step says `cd Scripts`.
+
+### If you're on Ubuntu terminal
 
 ```bash
+# 1. get the code
 git clone https://github.com/KarimFakhfakh/Optical-Waveguide-Simulation.git
 cd Optical-Waveguide-Simulation
+
+# 2. create the environment and install the packages (main folder)
 python3 -m venv venv
 source venv/bin/activate
-pip install -r requirements.txt
+python -m pip install -r requirements.txt
+
+# 3. test the installation (no window opens)
+cd Scripts
+MPLBACKEND=Agg python validate.py te0
 ```
 
-Run the checks:
+On Ubuntu or Debian, if `python3 -m venv` fails with "ensurepip is not available", run `sudo apt install python3-venv` first.
+
+Later, in a new terminal, activate the environment again with `source venv/bin/activate` (from the main folder) before running anything.
+
+Run the checks (from `Scripts/`):
 
 ```bash
-python3 validate.py te0          # TE0 vs exact solution, grid convergence
-python3 validate.py modes        # all TE/TM modes vs the analytic equation
-python3 validate.py group        # group index, three methods
-python3 validate.py eim          # EIM vs the 2D scalar solver
+python validate.py te0          # TE0 vs exact solution, grid convergence
+python validate.py modes        # all TE/TM modes vs the analytic equation
+python validate.py group        # group index, three methods
+python validate.py eim          # EIM vs the 2D scalar solver
 ```
 
 Explore interactively (needs a graphical window; on WSL use Windows 11 with WSLg):
 
 ```bash
-python3 interactive.py
-python3 interactive_eim.py
+python interactive.py
+python interactive_eim.py
 ```
+
+### If you're on Windows PowerShell
+
+On Windows, use `py` (not `python3`) and backslashes. `source` does not exist in PowerShell. The commands below call the environment's Python directly, so you never need to activate it and script permissions are not an issue.
+
+```powershell
+# 1. get the code
+git clone https://github.com/KarimFakhfakh/Optical-Waveguide-Simulation.git
+cd Optical-Waveguide-Simulation
+
+# 2. create the environment and install the packages (main folder)
+py -m venv venv
+venv\Scripts\python.exe -m pip install -r requirements.txt
+
+# 3. test the installation (no window opens)
+cd Scripts
+$env:MPLBACKEND="Agg"
+..\venv\Scripts\python.exe validate.py te0
+```
+
+Run the checks (from `Scripts\`):
+
+```powershell
+..\venv\Scripts\python.exe validate.py te0
+..\venv\Scripts\python.exe validate.py modes
+..\venv\Scripts\python.exe validate.py group
+..\venv\Scripts\python.exe validate.py eim
+```
+
+Explore interactively (clear the setting from step 3 first so that windows can open):
+
+```powershell
+Remove-Item Env:MPLBACKEND
+..\venv\Scripts\python.exe interactive.py
+..\venv\Scripts\python.exe interactive_eim.py
+```
+
+No git? On the repository page choose Code, then Download ZIP, extract it, and open the terminal in the extracted folder instead of the `git clone` step. Python is missing on Windows? Install it from python.org and tick "Add python.exe to PATH".
+
+### Check that it works
+
+Step 3 takes a few seconds. Its output must start with:
+
+```
+--- A. TE0 analytical validation ---
+V = 1.55684071   analytic n_eff = 1.48233894   numerical = 1.48233871   diff = 2.367e-07
+```
+
+and two PNG files (`te0_figure1.png`, `te0_figure2.png`) are written to `Scripts/figures/`. If the numbers match, the installation is correct. The warning "FigureCanvasAgg is non-interactive" is expected here.
+
+---
+
+## Troubleshooting
+
+**The plot window opens but stays blank (WSL on Windows).** The window appears, with the Linux icon, but no graph is drawn. This is a graphics problem in WSLg, not a problem in the code. Try, in this order:
+
+1. Update WSL. In **PowerShell on Windows** (not Ubuntu) run `wsl --update`, then `wsl --shutdown`, and reopen Ubuntu. This fixed it in testing.
+2. Use software rendering: `export LIBGL_ALWAYS_SOFTWARE=1`, then run the script again.
+3. Use the Tk backend: `sudo apt install python3-tk`, then `MPLBACKEND=TkAgg python interactive.py`.
+
+**No display available, or you only want the images.** `validate.py` saves its plots without needing a window:
+
+```bash
+MPLBACKEND=Agg python validate.py te0
+```
+
+The PNG files are written to `Scripts/figures/`. The warning "FigureCanvasAgg is non-interactive" is expected in this mode.
+
+**`ModuleNotFoundError: No module named 'numpy'`.** The virtual environment is not active. Run `source venv/bin/activate` from the repository root and try again.
 
 ---
 
@@ -136,7 +216,7 @@ python3 interactive_eim.py
 
 ## Limitations
 
-- No propagation loss, bend loss or radiation modes; no vector or hybrid modes.
+- No propagation loss, bend loss or radiation modes; no vector or hybrid modes
 - The simulation box must be several decay lengths (a / wv) wide. Modes close to cutoff decay slowly, and their n_eff is wrong if the box is too small; the validation skips those points and reports how many.
 - EIM is approximate at high index contrast (see the table above). For 500 x 220 nm silicon it gives n_eff = 2.49 and n_g = 3.90 (constant indices), against full-vectorial values of about 2.447 and 4.19 [add citation].
 - Dispersion is a second derivative of n_eff, so it is much more sensitive to approximation error than n_eff itself.
@@ -155,9 +235,8 @@ python3 interactive_eim.py
 
 ## Author and development notes
 
-Written by Karim Fakhfakh ([@KarimFakhfakh](https://github.com/KarimFakhfakh)) as a learning and portfolio project. The code was developed with AI assistance for design discussion, code review and numerical cross-checks
-All results above were reproduced by running the scripts in this repository
+Written by Karim Fakhfakh ([@KarimFakhfakh](https://github.com/KarimFakhfakh)) as a learning and portfolio project. The code was developed with AI assistance for design discussion, code review and numerical cross-checks. All results above were reproduced by running the scripts in this repository.
 
 ## License
 
-MIT. See [`LICENSE`](LICENSE)
+MIT. See [`LICENSE`](LICENSE).
