@@ -109,8 +109,6 @@ python3 validate.py group        # group index, three methods
 python3 validate.py eim          # EIM vs the 2D scalar solver
 ```
 
-`validate.py` also saves its figures as PNG files in `figures/`.
-
 Explore interactively (needs a graphical window; on WSL use Windows 11 with WSLg):
 
 ```bash
@@ -132,7 +130,6 @@ python3 interactive_eim.py
 
 ## Limitations
 
-- Symmetric cladding only. A waveguide on a substrate with air above needs an asymmetric solver.
 - No propagation loss, bend loss or radiation modes; no vector or hybrid modes.
 - The simulation box must be several decay lengths (a / wv) wide. Modes close to cutoff decay slowly, and their n_eff is wrong if the box is too small; the validation skips those points and reports how many.
 - EIM is approximate at high index contrast (see the table above). For 500 x 220 nm silicon it gives n_eff = 2.49 and n_g = 3.90 (constant indices), against full-vectorial values of about 2.447 and 4.19 [add citation].
