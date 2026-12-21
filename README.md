@@ -50,7 +50,7 @@ Core 2 um wide, n_core = 1.50, n_clad = 1.45, lambda = 1.55 um.
 | TM grid convergence | second order |
 | Group index: finite difference vs energy formula vs exact | agree to 6.5e-7 (modes near cutoff excluded, see Limitations) |
 
-![Grid convergence](figures/te0_figure2.png)
+![Grid convergence](Scripts/figures/te0_figure2.png)
 
 ### EIM
 | Check | Result |
@@ -68,7 +68,7 @@ Against a 2D scalar finite-difference solver (buried channels, n_core = 1.50, n_
 
 The method is accurate for large, strongly guiding cores and degrades for small, weakly guiding ones, because EIM ignores the corner regions. A scalar solver has no polarisation, so it is a different model, not an exact answer.
 
-![EIM versus the 2D scalar solver](figures/eim_figure1.png)
+![EIM versus the 2D scalar solver](Scripts/figures/eim_figure1.png)
 
 ---
 
@@ -93,8 +93,8 @@ LICENSE                MIT
 Requires Python 3.10 or later with NumPy, SciPy and Matplotlib.
 
 ```bash
-git clone https://github.com/KarimFakhfakh/optical-waveguide-simulator.git
-cd optical-waveguide-simulator
+git clone https://github.com/KarimFakhfakh/Optical-Waveguide-Simulation.git
+cd Optical-Waveguide-Simulation
 python3 -m venv venv
 source venv/bin/activate
 pip install -r requirements.txt
@@ -133,7 +133,7 @@ python3 interactive_eim.py
 - No propagation loss, bend loss or radiation modes; no vector or hybrid modes.
 - The simulation box must be several decay lengths (a / wv) wide. Modes close to cutoff decay slowly, and their n_eff is wrong if the box is too small; the validation skips those points and reports how many.
 - EIM is approximate at high index contrast (see the table above). For 500 x 220 nm silicon it gives n_eff = 2.49 and n_g = 3.90 (constant indices), against full-vectorial values of about 2.447 and 4.19 [add citation].
-- Dispersion is a second derivative of n_eff, so it is much more sensitive to approximation error than n_eff itself0
+- Dispersion is a second derivative of n_eff, so it is much more sensitive to approximation error than n_eff itself.
 
 ---
 
