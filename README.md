@@ -123,7 +123,7 @@ Run the checks (from `Scripts/`):
 python validate.py te0          # TE0 vs exact solution, grid convergence
 python validate.py modes        # all TE/TM modes vs the analytic equation
 python validate.py group        # group index, three methods
-python validate.py eim          # EIM vs the 2D scalar solver
+python validate.py eim          # EIM vs the 2D scalar reference
 ```
 
 Explore interactively (needs a graphical window; on WSL use Windows 11 with WSLg):
